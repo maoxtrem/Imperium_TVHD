@@ -1,0 +1,9 @@
+.env
+.env.*
+!.env.example
+.dev.vars
+.wrangler
+node_modules
+npm-debug.log*
+source/dist/server/index.js
+database/imperium_tvhd_produccion.sql

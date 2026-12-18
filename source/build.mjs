@@ -1,0 +1,10 @@
+import fs from 'node:fs'
+const html=fs.readFileSync('page.html','utf8')
+fs.mkdirSync('dist/server',{recursive:true})
+const player = fs.readFileSync('player/index.html','utf8')
+const lines = fs.readFileSync('dist/client/reproductor/lines.js','utf8')
+const catalog = fs.readFileSync('player/catalog.mjs','utf8')
+const relay = fs.readFileSync('player/relay.mjs','utf8')
+const access = fs.readFileSync('player/access.mjs','utf8').replace('export async function playerAccess', 'async function playerAccess')
+const worker = fs.readFileSync('worker.mjs','utf8').replace(/^const page=PAGE$/m, () => 'const page=' + JSON.stringify(html))
+fs.writeFileSync('dist/server/index.js', access + '\n' + lines + '\n' + relay + '\n' + catalog + '\nconst PLAYER_PAGE=' + JSON.stringify(player) + '\n' + worker)

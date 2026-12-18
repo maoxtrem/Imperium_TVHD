@@ -1,0 +1,20 @@
+Código fuente del servicio Pair de Imperium TVHD.
+
+Estructura:
+- `source/worker.mjs`: backend con POST `/pair`, endpoints de la APK,
+  gestión de listas y catálogo de demostración.
+- `schema/imperium-tvhd-pair-devices.sql`: tabla de dispositivos.
+- `schema/imperium-tvhd-pair-playlists.sql`: tablas de listas y configuración.
+- `schema/imperium-tvhd-pair-demo.sql`: ventanas de demostración por dispositivo.
+
+Este código se mantiene separado de `source/` porque corresponde al servicio
+Pair y no al panel web. Se ejecuta en el contenedor `imperium-tvhd-pair` como
+Node.js y usa MariaDB compartida con el panel. `database.mjs` y
+`schema/mariadb.sql` define las tablas actuales de MariaDB para este servicio.
+
+El servicio se publica mediante el proxy raíz. El panel lo llama internamente
+con `http://imperium-tvhd-pair:8788/pair` y las APK usan las rutas públicas
+`/api/services`, `/api/getappuser.php`, `/api/update_playlist.php` y
+`/api/delete_playlist.php`. El panel autentica `/pair` mediante `X-Imperium`.
+
+Los secretos (`PAIR_SECRET`, `PLAYLIST_KEY`) no se guardan en este directorio.

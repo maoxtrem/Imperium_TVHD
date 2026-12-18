@@ -1,0 +1,24 @@
+Imperium TVHD — paquete de proyecto, 17 de diciembre de 2026
+
+Contenido
+- source/page.html: panel de administración.
+- source/worker.mjs: API y rutas del reproductor web.
+- source/player/: código fuente del reproductor web y relay multimedia.
+- source/dist/: archivos públicos generados, recursos gráficos, reproductor y APK publicadas.
+- android/Imperium_TVHD_76.apk: APK 76 que el propietario confirmó que reproduce películas correctamente.
+- android/build_apk.py y verify_apk.py: herramientas fuente para reconstruir/verificar la APK con el toolchain Android/smali correspondiente.
+
+Entorno actual del servidor
+El despliegue usa Node.js sobre MariaDB. El artefacto `source/dist/server/index.js` se genera ejecutando `npm run build`; el servidor `source/server.mjs` expone el runtime HTTP y sirve los assets. Se requieren MariaDB, `PLAYLIST_KEY`, `PAIR_SECRET` y `PAIR_ENDPOINT`. El puente de emparejamiento apunta al servicio propio que sincroniza vuestra APK; no hay redirecciones a ChatGPT.
+
+Para instalarlo en un VPS Linux
+El único compose de despliegue es `entorno_desarrollo_local/docker-compose.yml`. Imperium se integra en el Compose principal, usa el servicio MariaDB existente `db` (`symfony_db`) con la base `imperium_tvhd` y se publica mediante Nginx en `https://imperium.localhost`. No se debe crear una MariaDB ni un Compose paralelo. Configura `IMPERIUM_PLAYLIST_KEY`, `IMPERIUM_PAIR_SECRET` e `IMPERIUM_PAIR_ENDPOINT` en el `.env` raíz antes de ejecutar `docker compose up -d --build imperium-tvhd imperium-tvhd-pair`. No se deben publicar secretos en este paquete.
+
+Compilar el bundle del Worker (requiere Node.js)
+  cd source
+  node build.mjs
+
+La salida queda en source/dist/server/index.js. Los recursos públicos quedan en source/dist/client/.
+
+APK
+La APK 76 incluida está firmada y lista para instalar. No hace falta reconstruirla para usarla.

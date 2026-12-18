@@ -1,0 +1,12 @@
+{
+  "name": "imperium-tvhd",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "cd source && node build.mjs",
+    "start": "node source/server.mjs"
+  },
+  "dependencies": {
+    "mysql2": "^3.14.3"
+  }
+}

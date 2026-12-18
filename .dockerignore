@@ -1,0 +1,8 @@
+.git
+.env
+.dev.vars
+node_modules
+.wrangler
+docker-compose*.override.yml
+LEEME.txt
+android

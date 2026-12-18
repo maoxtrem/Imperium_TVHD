@@ -1,0 +1,480 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/png" href="/reproductor/imperium-favicon.png"><title>Imperium TVHD · Administración</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f2f3f5;background:#101216;font:16px system-ui;--gold:#ebc277;--blue:#286fba}aside{width:242px;background:#191c22;height:100vh;overflow:auto;position:fixed;border-right:1px solid #333740;padding:14px}img{width:155px;display:block;margin:auto;border-radius:10px}main{margin-left:242px;padding:32px 3vw}button,input,select,a{color:inherit;border:1px solid #393e49;background:#212631;border-radius:8px;padding:11px 14px;font:inherit;text-decoration:none}button,a{cursor:pointer}button:hover,a:hover{border-color:var(--gold)}nav button{display:block;width:100%;border-color:transparent;text-align:left;margin:3px 0;background:none;font-size:15px;color:#c5cad4}nav b{display:inline-block;width:28px;color:var(--gold)}nav .active{background:#3c3325;color:#ffda92;border-color:#6d5633}nav small{display:block;margin:22px 12px 7px;font-size:12px;text-transform:uppercase;letter-spacing:1.6px}.bar,.line,section{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.bar{justify-content:space-between}h1{font-size:29px;margin:10px 0}h2{font-size:20px}small,p,label{color:#b6becb;line-height:1.55}small{display:block;font-size:14px}label{font-size:15px}input,select{width:100%;margin:6px 0 15px;background:#10131a}article,section form,dialog,.card{background:#1b1f26;border:1px solid #323843;border-radius:14px;padding:20px;margin:16px 0;color:inherit}section form,.card{flex:1;min-width:200px}.card strong{font-size:29px;display:block;margin-top:6px}.gold,form button[type=submit]{background:var(--gold);color:#21180b;font-weight:600}.blue{background:var(--blue)}.red{color:#ff958a;background:#402628}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:15px}td,th{text-align:left;padding:15px 12px;border-bottom:1px solid #343946}th{background:#242932;color:#cbd0da;font-size:14px}td button,.line button{font-size:14px;padding:8px 11px;margin-right:6px}td small{margin-top:5px}code{display:block;color:var(--gold);font-size:17px}.line{padding:12px 0;border-top:1px solid #343946}.line div{margin-right:auto}dialog{margin:auto;width:510px;max-width:94vw}dialog::backdrop{background:#000b}#search{max-width:420px}#menu{display:none}output{display:block;color:#91e1bd;margin:10px 0}#stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{min-width:0}.card:first-child strong{color:var(--gold)}.card:nth-child(2) strong{color:#76dab6}.card:last-child strong{color:#8dbfee}#preview{background:black;padding:30px;text-align:center;border-radius:10px;margin-bottom:20px}#preview img{max-width:100%}aside img{margin-top:6px}#status{color:#efc782}a{display:inline-block}#pages{margin-top:14px}#pages button{margin:3px}.light{filter:brightness(1.18)}@media(max-width:930px){aside{display:none;z-index:3;box-shadow:0 0 0 100vw #0009}aside.open{display:block}main{margin:0;padding:16px}#menu{display:block}.card{padding:11px}#stats{gap:6px}article{padding:12px}h1{font-size:23px}}
+dialog.mac{width:740px;max-height:94dvh;padding:22px 26px}dialog h2{margin:0 0 12px}.extract{padding:15px;background:#10151d;border-radius:12px;margin:10px 0 18px;border:1px solid #344052}.extract label{color:var(--gold);font-weight:650}.pair{display:flex;align-items:stretch;gap:0;margin:6px 0 9px}.pair input{margin:0;min-width:0;border-radius:8px 0 0 8px}.pair button{border-radius:0 8px 8px 0}#extract{background:#087964;font-weight:650}#closeForm{font-size:22px;padding:2px 10px;margin-bottom:12px}.formgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 18px}.wide{grid-column:1/-1}.formgrid label{min-width:0}dialog input,dialog select{background:#292f39;color:#fff}dialog input::placeholder{color:#aab3c3}dialog button.blue[type=submit]{background:#216eb9;color:white}@media(max-width:610px){.formgrid{display:block}dialog.mac{padding:15px}.extract{padding:10px}}
+.demo-form fieldset{margin:.7rem 0 1rem;padding:0;border:0;min-width:0}.demo-form [hidden]{display:none!important}
+.demo-actions{justify-content:flex-start;gap:.8rem;flex-wrap:wrap}.demo-actions output{color:#f7d58a}.demo-actions output[data-error]{color:#ffaaa3}.demo-list-status small{display:block;margin:.4rem 0}
+</style>
+<style>
+.dash-metrics,.dash-grid{display:grid;gap:1rem;margin-bottom:1rem}
+.dash-metrics{grid-template-columns:repeat(auto-fit,minmax(155px,1fr))}
+.dash-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}
+.dash-metrics article,.dash-grid article{margin:0}
+.dash-metrics small,.dash-grid small{color:#adbacb}
+.dash-metrics strong{display:block;font-size:2.1rem;line-height:1.25;font-variant-numeric:tabular-nums;color:#f7d98f}
+.dash-grid h2{margin:0 0 1rem}
+.dash-split{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:1.2rem}
+.dash-ring{display:grid;place-items:center;border-radius:50%;width:98px;aspect-ratio:1;background:conic-gradient(#70cea7 0 var(--active),#ed8981 var(--active) var(--expired),#be954c var(--expired) 100%)}
+.dash-ring strong{display:grid;place-items:center;width:72%;aspect-ratio:1;border-radius:50%;background:#191d26;font-size:1.35rem}
+.dash-row{display:grid;grid-template-columns:minmax(90px,1.2fr) minmax(45px,1fr) auto;align-items:center;gap:.55rem;margin:.58rem 0;font-size:.87rem}
+.dash-row span{overflow-wrap:anywhere}
+.dash-track{height:7px;border-radius:9px;overflow:hidden;background:#344051}
+.dash-track i{display:block;width:var(--value);height:100%;border-radius:inherit}.dash-track .active{background:#70cea7}.dash-track .expired{background:#ed8981}.dash-track .scheduled{background:#e2bc71}
+.dash-content{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;margin:0 0 1rem}.dash-content div{border-top:1px solid #475367;padding-top:.55rem}.dash-content dd{margin:.25rem 0 0;font-size:1.45rem;font-weight:700;color:#f7d98f}
+#dash-demo{margin-top:.75rem}.demo-account{border:1px solid #3a4353;padding:1rem;margin:0 0 1rem;border-radius:12px}.demo-account legend{color:#f6cb79}
+@media(max-width:450px){.dash-split{grid-template-columns:1fr}.dash-ring{width:78px}.dash-row{grid-template-columns:minmax(90px,1fr) minmax(38px,.9fr) auto}}
+</style>
+<aside><img src="/reproductor/imperium-logo.png" alt="Imperium TVHD"><nav></nav></aside>
+<main><header class="bar"><button id="menu">☰ Menú</button><small>Imperium TVHD &nbsp; / &nbsp; Panel de pruebas</small><a href="/reproductor/Imperium_TVHD_76.apk" class="gold">↓ Descargar APK</a></header><p id="status"></p><div class="bar"><h1></h1><div id="tools"></div></div>
+<div id="content"></div><div id="trials" hidden><p>Este código vincula el navegador. Para Android usa Activar TV.</p>
+<section><form id="create"><h2>1. Crear código</h2><label>Nombre de prueba<input name="name" value="Sala TV" required maxlength="48"></label><label>Duración<select name="hours"><option value="24">24 horas</option><option value="168">7 días</option><option value="1">1 hora</option></select></label><button>Generar código</button></form>
+<form id="activate"><h2>2. Vincular navegador</h2><label>Código de prueba<input name="code" placeholder="Código de 12 caracteres" required maxlength="12" autocomplete="off"></label><small id="device"></small><output id="result" aria-live="polite"></output><button>Activar prueba</button></form></section>
+<article><h2>Equipos y códigos</h2><div id="list">Cargando…</div></article>
+</div></main><dialog><form id="editor"></form></dialog>
+<script>
+const $=s=>document.querySelector(s),random=()=>Array.from(crypto.getRandomValues(new Uint8Array(6)),n=>n.toString(16).padStart(2,'0')).join('').toUpperCase()
+let device=random()
+try{device=localStorage.imperiumDevice||device;localStorage.imperiumDevice=device}catch{}
+$('#device').textContent='Este navegador · '+device
+async function api(body){const r=await fetch('/trial',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw Error('No se pudo conectar al panel.');return r.json()}
+async function run(action,code,extra={}){
+ try{
+ let r=await api({action,code,device,...extra})
+ $('#result').textContent=r.message||''
+ if(r.code)$('[name=code]').value=r.code
+ const list=$('#list');list.replaceChildren()
+ if(!r.rows.length)list.textContent='Todavía no hay códigos. Genera el primero arriba.'
+ for(const x of r.rows){
+ const row=document.createElement('div');row.className='line'
+ const info=document.createElement('div');info.textContent=x.name;row.append(info)
+ const c=document.createElement('code');c.textContent=x.code;info.append(c)
+ const s=document.createElement('small');s.textContent=(x.expires<=Date.now()?'Vencido':!x.enabled?'Suspendido':x.device?'Activo · '+x.device:'Disponible')+' · Hasta '+new Date(x.expires).toLocaleString();info.append(s)
+ function button(label,fn){const b=document.createElement('button');b.textContent=label;b.onclick=fn;row.append(b)}
+ if(!x.device)button('Usar código',()=>{$('[name=code]').value=x.code;$('[name=code]').focus()})
+ button(x.enabled?'Suspender':'Reanudar',()=>run('toggle',x.code))
+ button('Eliminar',()=>{if(confirm('¿Eliminar este código?'))run('delete',x.code)})
+ list.append(row)
+ }
+ }catch(e){$('#result').textContent=e.message}
+}
+$('#create').onsubmit=e=>{e.preventDefault();run('create','',Object.fromEntries(new FormData(e.target)))}
+$('#activate').onsubmit=e=>{e.preventDefault();run('activate',$('[name=code]').value.trim().toUpperCase())}
+run('list')
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
+const groups=['Equipos','Reproductor','Sistema']
+const names=['Usuarios MAC','Servidores DNS','Códigos de activación','Vencimientos','Configurar demo','Notificaciones','Longitud MAC','Temas','Inicio de sesión','Anuncios','Deportes','TMDB','Actualización remota','Configuración','Versiones de la app','Activar TV','Diseño automático','Marcos de anuncios','Anuncios de menú','Ligas','Clasificaciones','Licencia','Cuenta del panel','Actividad']
+const icons='▦ ◎ ⚿ ◷ ◴ ◉ # ◇ ◫ ▣ ⚽ ▤ ↻ ⚙ ↓ ▣ ▤ ▥ ◈ ⚽ ☷ ⚿ ◎ ▥'.split(' ')
+const specs={5:{subject:'Título del aviso',message:'Mensaje del panel'},6:{length:'Cantidad de caracteres hexadecimales|number'},7:{tvTheme:'Tema del reproductor|select'},8:{loginTheme:'Tema de inicio|select',title:'Título de bienvenida',welcome:'Mensaje de inicio'},9:{adsMode:'Modo de anuncios|select',ad:'Banner HTTPS|url',link:'Destino del anuncio|url'},10:{sport:'Título de la sección',agenda:'Eventos y horarios para la TV',schedule:'Guía deportiva|url'},11:{tmdbKey:'Clave de API TMDB|password',lang:'Idioma de las películas',region:'Región'},12:{version:'Versión ofrecida',url:'Enlace de actualización|url'},16:{autoLayout:'Distribución automática|select'},17:{frame:'Marco|select'},21:{license:'Clave de licencia|password'},13:{brand:'Nombre del panel',limit:'Filas por página|number',support:'Enlace de soporte|url'}}
+let tab=location.pathname==='/configurar-demo'?4:location.pathname==='/activar'?15:location.pathname==='/descarga'?14:location.pathname==='/usuarios'?0:23,prefs={},users=[],servers=[],page=0
+const host=$('#content'),editor=$('#editor'),dialog=$('dialog')
+const date=hours=>new Date(Date.now()+hours*3600000).toISOString().slice(0,16)
+const fields=(spec,obj)=>Object.entries(spec).map(([k,v])=>{
+ const [label,type='text']=v.split('|')
+ const counts={tvTheme:17,loginTheme:3,autoLayout:14,frame:6}
+ const options=counts[k]?Array.from({length:counts[k]},(_,i)=>[(k.includes('Theme')?'theme_':'layout_')+i,(k.includes('Theme')?'Tema ':'Diseño ')+(i+1)]):k==='demoClear'?[['0','Conservar la lista'],['1','Quitar la lista']]:k==='adsMode'?[['auto','Automático'],['manual','Manual']]:k==='dns'?[['','Sin servidor'],...servers.map(x=>[x.id,x.name])]:[['1','Sí'],['0','No']]
+ return '<label>'+label+(type==='select'?'<select name="'+k+'">'+options.map(([val,title])=>'<option value="'+esc(val)+'" '+(val===obj[k]?'selected':'')+'>'+esc(title)+'</option>').join('')+'</select>':'<input name="'+k+'" type="'+type+'" value="'+esc(obj[k])+'" maxlength="'+(k==='demoPlaylist'?4096:250)+'" '+(['name','until','hours','length','limit'].includes(k)?'required ':'')+(type==='number'?'min="1" max="'+(k==='length'?32:k==='limit'?100:8760)+'"':'')+'>')+'</label>'
+}).join('')
+async function sync(body={action:'list'}){
+ const r=await fetch('/panel',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+ if(!r.ok)throw Error('No se pudo guardar. Revisa la conexión.')
+ const j=await r.json();if(j.error)throw Error(j.error)
+ const items=k=>j.rows.filter(x=>x.kind===k).map(x=>({...JSON.parse(x.data),id:x.id}))
+ users=items('user');servers=items('dns');prefs={tvTheme:'theme_1',length:12,limit:10,hours:24,color:'#ebc277',brand:'Imperium TVHD',...items('settings')[0]}
+ document.body.style.setProperty('--gold','#e6bb64')
+ $('#status').textContent=j.warning||''
+ $('header small').textContent=prefs.brand+' / Panel de pruebas'
+ render()
+ return j
+}
+function parseM3U(value){
+ // Algunos editores escapan los ampersands al copiar el enlace (\&).
+ // No deben formar parte del usuario, contraseña ni de los parámetros.
+ const u=new URL(value.trim().replace(/\\&/g,'&'))
+ if(!['http:','https:'].includes(u.protocol))throw Error()
+ const params=new URLSearchParams()
+ u.searchParams.forEach((v,k)=>params.set(k.toLowerCase(),v))
+ let username=params.get('username')||decodeURIComponent(u.username),password=params.get('password')||decodeURIComponent(u.password)
+ let path=u.pathname.replace(/\/(get|player_api|xmltv)\.php$/i,'').replace(/\/$/,'')
+ const m=path.match(/^(.*?)\/(?:live|movie|series)\/([^/]+)\/([^/]+)\/[^/]+$/i)
+ if(m){path=m[1];username=decodeURIComponent(m[2]);password=decodeURIComponent(m[3])}
+ if(!username||!password)throw Error()
+ return {username,password,url:u.origin+path,host:u.hostname}
+}
+function edit(x={}){
+ const dns=tab===1,existing=servers.find(s=>s.id===x.dns)
+ const vals={from:'',until:'',protect:'1',...x}
+ const serverFields=fields({name:'Nombre del servidor',url:'DNS (HTTP o HTTPS)|url'},vals)
+ const form=`<div class="extract"><label for="m3u">Extractor M3U</label><div class="pair"><input type="password" autocomplete="off" id="m3u" placeholder="Pega el enlace M3U"><button type="button" id="extract">Extraer</button></div><small id="feedback" role="status">El enlace se procesa en este navegador.</small></div>
+ <div class="formgrid">
+ ${fields({mac:'Dirección MAC',protect:'Proteger esta lista|select'},vals)}
+ <label class="wide">Nombre del servidor<input name="name" required maxlength="250" placeholder="Ej. Sala principal" value="${esc(x.name)}"></label>
+ <label class="wide">DNS<input type="url" name="direct" list="known" required placeholder="https://servidor.com:8443" value="${esc(existing?.url||x.direct)}"><datalist id="known">${servers.map(s=>'<option value="'+esc(s.url)+'">'+esc(s.name)+'</option>').join('')}</datalist></label>
+ <label>Usuario<input name="username" autocomplete="off" required placeholder="Usuario de la lista" value="${esc(x.username)}"></label>
+ <label>Contraseña<div class="pair"><input name="password" type="password" autocomplete="new-password" ${x.hasPassword?'':'required'} placeholder="${x.hasPassword?'Conservar la actual':'Contraseña'}"><button type="button" id="show">Ver</button></div></label>
+ <label>Inicio del servicio<input name="from" type="date" value="${esc(vals.from)}"></label><label>Vencimiento (UTC)<input name="until" type="datetime-local" required value="${esc(vals.until)}"></label><div class="wide pair"><button type="button" id="lookupDates">Consultar fechas del proveedor</button><small id="dateFeedback" role="status">Las fechas que indique el proveedor se llenan en UTC.</small></div><label class="wide">Clave de la TV para vincular el usuario<input name="pairCode" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="off" placeholder="6 cifras junto a la MAC"><small>En la TV abre Listas. Para vincular este usuario, usa la clave junto a la MAC de ese equipo.</small></label></div>`
+ dialog.classList.toggle('mac',!dns)
+ editor.innerHTML='<div class="bar"><h2>'+(x.id?'Editar ':'Nuevo ')+(dns?'servidor DNS':'usuario MAC')+'</h2><button type="button" aria-label="Cerrar" id="closeForm">×</button></div>'+(dns?serverFields:form)+'<div class="bar"><button type="button" id="cancelForm">Cancelar</button><button class="blue" type="submit">'+(x.id?'Guardar cambios':'Guardar')+'</button></div>'
+ $('#closeForm').onclick=$('#cancelForm').onclick=()=>dialog.close()
+ const f=editor.elements
+ if(!dns){
+ const lookup=$('#lookupDates'), status=$('#dateFeedback')
+ const dates=[f.from,f.until], fields=[f.direct,f.username,f.password]
+ const filled=new Map()
+ let pending=null
+ async function loadDates(){
+  pending?.abort()
+  const {value:direct}=f.direct,{value:username}=f.username,{value:password}=f.password
+  if(!direct.trim()||!username.trim()||!password){
+   status.textContent='Escribe el DNS, el usuario y la contraseña para consultar las fechas.'
+   return
+  }
+  const current=new AbortController()
+  pending=current
+  lookup.disabled=true
+  status.textContent='Consultando las fechas del proveedor…'
+  const original=dates.map(field=>field.value)
+  try{
+   const response=await fetch('/panel',{method:'POST',headers:{'Content-Type':'application/json'},signal:current.signal,
+    body:JSON.stringify({action:'accountDates',data:{direct:direct.trim(),username,password}})})
+   if(!response.ok)throw Error('La consulta de fechas no está disponible.')
+   const result=await response.json()
+   if(result.error)throw Error(result.error)
+   if(current.signal.aborted)return
+   dates.forEach((field,index)=>{
+    if(!result[field.name]||field.value!==original[index])return
+    field.value=result[field.name]
+    filled.set(field,field.value)
+   })
+   status.textContent=result.from&&result.until?'El proveedor devolvió la fecha de inicio y vencimiento.'
+    :result.expiryDay?'Fecha de vencimiento indicada: '+result.expiryDay+'. Completa la hora según el proveedor.'
+    :result.from?'El proveedor devolvió la fecha de inicio. No informó un vencimiento con hora válida.'
+    :result.until?'El proveedor devolvió el vencimiento. No informó una fecha de inicio.'
+    :'El proveedor no informó fechas válidas. Puedes ingresarlas manualmente.'
+  }catch(error){
+   if(!current.signal.aborted)status.textContent=error.message
+  }finally{
+   if(pending===current){pending=null;lookup.disabled=false}
+  }
+ }
+ function accountEdited(){
+  pending?.abort()
+  for(const [field,value] of filled){
+   if(field.value===value)field.value=''
+  }
+  filled.clear()
+ }
+ fields.forEach(field=>{
+  field.addEventListener('input',accountEdited)
+  field.addEventListener('change',()=>{
+   if(fields.every(input=>input.value.trim()))loadDates()
+  })
+ })
+ dates.forEach(field=>field.addEventListener('input',()=>filled.delete(field)))
+ lookup.onclick=loadDates
+ dialog.addEventListener('close',()=>pending?.abort(),{once:true})
+ f.mac.placeholder=+prefs.length===12?'AA:BB:CC:DD:EE:FF':prefs.length+' caracteres hexadecimales'
+ f.mac.onblur=()=>{const v=f.mac.value.trim().replace(/[:. -]/g,'').toUpperCase();if(/^[A-F0-9]+$/.test(v))f.mac.value=v.match(/.{1,2}/g).join(':')}
+ $('#show').onclick=()=>{const show=f.password.type==='password';f.password.type=show?'text':'password';$('#show').textContent=show?'Ocultar':'Ver'}
+ $('#extract').onclick=()=>{
+ try{
+ const p=parseM3U($('#m3u').value)
+ accountEdited()
+ f.direct.value=p.url;f.username.value=p.username;f.password.value=p.password
+ if(!f.namedItem('name').value.trim())f.namedItem('name').value=servers.find(s=>s.url===p.url)?.name||p.host
+ $('#m3u').value='';$('#feedback').textContent='DNS, usuario y contraseña extraídos. Revisa la MAC antes de guardar.';f.mac.focus();loadDates()
+ }catch{$('#feedback').textContent='Usa un enlace HTTP o HTTPS que incluya usuario y contraseña.'}
+ }
+ $('#m3u').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#extract').click()}}
+ }
+ editor.onsubmit=async e=>{
+ e.preventDefault()
+ const data=Object.fromEntries(new FormData(editor))
+ if(!dns){
+ if($('#m3u').value.trim()){alert('Pulsa Extraer o borra el enlace antes de guardar.');return}
+ data.dns=servers.find(s=>s.url.replace(/\/$/,'')===data.direct.replace(/\/$/,''))?.id||''
+ if(data.dns)data.direct=''
+ }
+ const btn=editor.querySelector('[type=submit]');btn.disabled=true
+ try{
+ const saved=await sync({action:'save',kind:dns?'dns':'user',id:x.id,data})
+ dialog.close()
+ if(dns)$('#status').textContent=saved.warning||'DNS guardado y enviado a la TV.'
+ else if(saved.tvLink==='active')$('#status').textContent='Usuario vinculado a la TV. En la app, pulsa Recargar o abre Mis listas.'
+ else $('#status').textContent=saved.warning||'Usuario guardado. Puedes vincularlo en Activar TV.'
+ }catch(err){alert(err.message)}finally{btn.disabled=false}
+ }
+ dialog.onclose=()=>editor.replaceChildren()
+ dialog.showModal()
+}
+function draw(){
+ const dns=tab===1,filter=$('#search').value.toLowerCase().replace(/[:-]/g,'')
+ const all=(dns?servers:users).filter(x=>[x.name,x.username,x.mac,x.url,x.direct,servers.find(s=>s.id===x.dns)?.url].join(' ').toLowerCase().replace(/[:-]/g,'').includes(filter))
+ if(tab===3)all.sort((a,b)=>a.until.localeCompare(b.until))
+ const limit=+prefs.limit;page=Math.min(page,Math.max(0,Math.ceil(all.length/limit)-1))
+ const rows=$('tbody');rows.replaceChildren()
+ for(const x of all.slice(page*limit,(page+1)*limit)){
+ const tr=rows.insertRow(),server=servers.find(s=>s.id===x.dns)
+ for(const v of (dns?[x.name,x.url,users.filter(u=>u.dns===x.id).length]:[x.name,x.mac,x.username||'—',x.protect==='1'?'Sí':'No',server?.url||x.direct||'—',x.until.slice(0,10).split('-').reverse().join('/')+' '+x.until.slice(11,16)]))tr.insertCell().textContent=v
+ if(!dns)tr.lastChild.style.color=x.until<=date(0)?'#ff9388':'#81dfbb'
+ const actions=tr.insertCell()
+ function btn(t,fn,color){const b=document.createElement('button');b.className=color;b.textContent=t;b.onclick=fn;actions.append(b)}
+ btn('Editar',()=>edit(x),'blue')
+ if(!dns)btn('+'+prefs.hours+' h',()=>{const {id,...data}=x;data.until=new Date(Math.max(Date.now(),Date.parse(x.until+'Z'))+prefs.hours*3600000).toISOString().slice(0,16);sync({action:'save',kind:'user',id,data}).catch(e=>alert(e.message))},'blue')
+ btn('Eliminar',()=>{if(x.protect==='1')return alert('Desactiva la protección para eliminar este registro.');if(confirm('¿Eliminar '+x.name+'?'))sync({action:'delete',id:x.id}).catch(e=>alert(e.message))},'red')
+ }
+ $('#pages').textContent=all.length?all.length+' registros   ':'Sin registros. Agrega un servidor DNS o un usuario MAC.'
+ for(let i=0;i<Math.ceil(all.length/limit);i++){const b=document.createElement('button');b.textContent=i+1;b.className=page===i?'gold':'';b.onclick=()=>{page=i;draw()};$('#pages').append(b)}
+}
+async function tv(body){
+ const r=await fetch('/panel',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'tv',data:body})})
+ if(!r.ok)throw Error('No se pudo comunicar con el servidor Android.')
+ const j=await r.json();if(j.error)throw Error(j.error);return j
+}
+async function showTV(){
+ $('#tools').innerHTML='<button class="blue">Actualizar equipos</button>'
+ $('#tools button').onclick=()=>sync().catch(e=>alert(e.message))
+ host.innerHTML='<article><p>Abre Listas en la TV. Busca la MAC del equipo e introduce su clave de seis cifras para vincularle un usuario. Después pulsa Recargar en la TV y abre En vivo.</p><a href="/reproductor/Imperium_TVHD_76.apk">Descargar APK</a></article><div id="devices">Consultando equipos…</div>'
+ const target=$('#devices')
+ try{
+ const {rows}=await tv({op:'list'})
+ target.textContent=rows.length?'':'Sin conexiones recientes. Abre la app actualizada y pulsa Actualizar equipos.'
+ for(const row of rows){
+ const x=users.find(u=>u.mac===row.mac)
+ const box=document.createElement('article')
+ const status=x&&row.client!==x.id?'Usuario pendiente de vincular':row.mode==='pending'?'Pendiente':row.expires<=Date.now()?'Vencida':row.mode==='demo'?'Demo activa':'Lista activa'
+ box.innerHTML='<div class="bar"><code>'+esc(row.mac)+'</code><strong>'+status+'</strong></div><p>Última conexión · '+new Date(row.seen).toLocaleString()+(row.mode!=='pending'?'<br>Vence · '+new Date(row.expires).toLocaleString():'')+'</p><label>Clave del equipo<input maxlength="6" inputmode="numeric" autocomplete="off" placeholder="6 cifras de la TV"></label><div class="bar"></div>'
+ if(x){const info=document.createElement('p');info.textContent='Usuario · '+x.name+'   /   DNS · '+(x.direct||servers.find(s=>s.id===x.dns)?.url||'Sin servidor')+'   /   Vence · '+x.until.slice(0,10).split('-').reverse().join('/');box.querySelector('label').before(info)}
+ const field=box.querySelector('input'),actions=box.lastElementChild
+ function add(label,op){
+ const b=document.createElement('button');b.textContent=label;b.className=op==='revoke'?'red':'blue';actions.append(b)
+ b.onclick=async()=>{
+ if(op==='edit'){edit(x);return}
+ if(op==='new'){edit({mac:row.mac});editor.elements.pairCode.value=field.value;return}
+ if(op!=='revoke'&&!/^[0-9]{6}$/.test(field.value)){field.focus();alert('Escribe la clave que muestra tu equipo.');return}
+ if(op==='revoke'&&!confirm('¿Desvincular este equipo?'))return
+ b.disabled=true
+ try{await tv({op,mac:row.mac,proof:field.value,client:x?.id});await showTV();$('#status').textContent='Cambio registrado. Pulsa Abrir mis listas en la TV.'}catch(e){alert(e.message)}finally{b.disabled=false}
+ }
+ }
+ add('Demo '+prefs.hours+' h','demo')
+ if(x){add('Editar lista','edit');add('Activar · '+x.name,'live')}else add('Crear usuario MAC','new')
+ if(row.mode!=='pending')add('Desvincular','revoke')
+ target.append(box)
+ }
+ }catch(e){target.textContent=e.message}
+}
+function extraView(){
+ const key=tab===18?'banners':tab===19?'leagues':'standings'
+ const ads=key==='banners'
+ const rows=prefs[key]||[]
+ host.innerHTML='<article><form id="extra">'+fields(ads?{name:'Título',url:'Imagen del anuncio|url',target:'Destino|url'}:{name:'Nombre de la liga',leagueId:'Identificador de la liga',url:'Enlace de consulta|url'}, {})+'<button type="submit">Agregar</button></form></article><article id="records"></article><p>Catálogo del panel. Falta conectar la visualización en el reproductor.</p>'
+ async function save(items){try{await sync({action:'save',kind:'settings',data:{...prefs,[key]:items}})}catch(e){alert(e.message)}}
+ $('#extra').onsubmit=e=>{e.preventDefault();const obj=Object.fromEntries(new FormData(e.target));if(!(ads?obj.url:obj.leagueId))return alert('Faltan datos.');save([...rows,obj])}
+ $('#records').textContent=rows.length?'':'Todavía no hay registros.'
+ rows.forEach((x,i)=>{
+ const row=document.createElement('div');row.className='line';row.innerHTML='<div>'+esc(x.name)+'<small>'+esc(x.leagueId||x.url)+'</small></div>'
+ const editRow=document.createElement('button');editRow.textContent='Editar';editRow.onclick=()=>{const form=$('#extra');for(const [k,v] of Object.entries(x))if(form.elements.namedItem(k))form.elements.namedItem(k).value=v;form.querySelector('button').textContent='Guardar cambios';form.onsubmit=e=>{e.preventDefault();const obj=Object.fromEntries(new FormData(form));if(!(ads?obj.url:obj.leagueId))return alert('Faltan datos.');save(rows.map((v,n)=>n===i?obj:v))};form.scrollIntoView()};row.append(editRow)
+ const b=document.createElement('button');b.textContent='Eliminar';b.onclick=()=>{if(confirm('¿Eliminar el registro?'))save(rows.filter((_,n)=>n!==i))};row.append(b);$('#records').append(row)
+ })
+}
+const imperiumPalettes=[
+ ['#73511e','#271b0d','#ffd98d'],['#61431e','#22190d','#f4cf89'],
+ ['#784426','#2e1810','#ffbe91'],['#265477','#112231','#a5dcff'],
+ ['#5c416e','#261a31','#e4bdf8'],['#406046','#18291e','#c4e6a0'],
+ ['#2a6870','#122a2d','#a9f1eb'],['#4d527a','#202338','#c8cdff'],
+ ['#7a3c57','#321626','#ffc0dc'],['#5e605e','#272927','#ebede4'],
+ ['#8a3f31','#311a13','#ffc5ac'],['#245b4b','#122921','#9be8bd'],
+ ['#4a4667','#21192f','#cfc2fc'],['#345872','#152735','#a8e1fb'],
+ ['#80582a','#33240e','#ffe0a2'],['#57467d','#251937','#decaff'],
+ ['#465c30','#1a2814','#d5efa6']
+]
+
+function gallery(){
+ const spec=({7:['theme',17,'tvTheme','Tema'],8:['login',3,'loginTheme','Inicio'],16:['ads',14,'autoLayout','Diseño'],17:['frame',6,'frame','Marco']})[tab]
+ if(!spec)return
+ const [file,count,key,title]=spec,sel=$('#settings').elements[key]
+ const g=document.createElement('article');g.innerHTML='<h2>Galería · '+count+' opciones</h2><p>Selecciona una imagen y guarda los cambios. '+(tab===7?'En la APK 73 pulsa Recargar. La imagen muestra la distribución y las muestras de color muestran la paleta aplicada.':'')+'</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:16px"></div>'
+ host.append(g)
+ for(let i=0;i<count;i++){
+ const b=document.createElement('button');b.type='button';b.style='height:auto;padding:8px;background:#11151c;color:white'
+ b.innerHTML='<img style="display:block;width:100%;aspect-ratio:16/9;object-fit:contain;margin-bottom:8px" loading="lazy" src="/catalogo/'+file+i+'.png" alt="">'+title+' '+(i+1)
+ if(tab===7){
+ const swatches=document.createElement('span')
+ swatches.style.cssText='display:flex;gap:4px;justify-content:center;margin-top:6px'
+ for(const color of imperiumPalettes[i]){
+ const sample=document.createElement('i')
+ sample.style.cssText='width:19px;height:9px;border-radius:4px;border:1px solid #ffffff50;background:'+color
+ swatches.append(sample)
+ }
+ b.append(swatches)
+ }
+ b.onclick=()=>{sel.selectedIndex=i;sel.onchange()};g.lastChild.append(b)}
+ sel.onchange=()=>Array.from(g.lastChild.children).forEach((b,i)=>{b.style.outline=sel.selectedIndex===i?'3px solid #efbc57':'none';b.setAttribute('aria-pressed',sel.selectedIndex===i)})
+ sel.onchange()
+
+}
+function renderActivity(){
+ const now=date(0)
+ const expired=users.filter(x=>x.until&&x.until<=now).length
+ const scheduled=users.filter(x=>x.until>now&&x.from>now.slice(0,10)).length
+ const active=users.filter(x=>x.until>now&&(!x.from||x.from<=now.slice(0,10))).length
+ const period=users.filter(x=>x.until>now&&x.until<=date(7*24)).length
+ const values=[['Usuarios activos',active],['Usuarios vencidos',expired],['Servidores DNS',servers.length],['Vencen en 7 días',period]]
+ const total=users.length||1
+ const activeEnd=100*active/total, expiredEnd=100*(active+expired)/total
+ const chart=(lines,total)=>lines.map(([label,count,style])=>'<div class="dash-row"><span>'+esc(label)+'</span><div class="dash-track"><i class="'+style+'" style="--value:'+Math.round(100*count/(total||1))+'%"></i></div><strong>'+count+'</strong></div>').join('')
+ host.innerHTML='<div class="dash-metrics">'+values.map(([label,count])=>'<article><small>'+label+'</small><strong>'+count+'</strong></article>').join('')+'</div>'
+ +'<div class="dash-grid"><article><h2>Estado de los usuarios</h2><div class="dash-split"><div class="dash-ring" style="--active:'+activeEnd+'%;--expired:'+expiredEnd+'%" aria-hidden="true"><strong>'+users.length+'</strong></div><div>'
+ +chart([['Activos',active,'active'],['Vencidos',expired,'expired'],['Programados',scheduled,'scheduled']],total)+'</div></div></article>'
+ +'<article><h2>Usuarios por DNS</h2><div id="dash-dns"></div></article>'
+ +'<article><h2>Equipos de TV</h2><div id="dash-tv" role="status">Consultando equipos…</div></article>'
+ +'<article><h2>Contenido de la demo</h2><div id="dash-catalog" role="status">Consultando catálogo…</div><button type="button" id="dash-demo">Configurar demo</button></article></div>'
+ $('#dash-demo').onclick=()=>{tab=4;history.replaceState(null,'','/configurar-demo');render()}
+ const dns=servers.map(server=>[server.name,users.filter(u=>u.dns===server.id).length,'active']).sort((a,b)=>b[1]-a[1]).slice(0,6)
+ const direct=users.filter(u=>!u.dns).length
+ if(direct)dns.push(['DNS directo',direct,'scheduled'])
+ $('#dash-dns').innerHTML=dns.length?chart(dns,total):'<p>Agrega un servidor DNS para ver sus usuarios.</p>'
+ const devices=$('#dash-tv'), catalog=$('#dash-catalog')
+ tv({op:'list'}).then(({rows})=>{
+ const counts=[['Con lista activa',rows.filter(x=>x.mode==='live'&&x.expires>Date.now()).length,'active'],['Demo activa',rows.filter(x=>x.mode==='demo'&&x.expires>Date.now()).length,'scheduled'],['Pendientes',rows.filter(x=>x.mode==='pending').length,'scheduled'],['Vencidos',rows.filter(x=>x.mode!=='pending'&&x.expires<=Date.now()).length,'expired']]
+ devices.innerHTML=chart(counts,rows.length)+'<small>'+rows.length+' equipos en la consulta</small>'
+ }).catch(()=>{devices.textContent='El servidor de equipos no respondió.'})
+ fetch('/panel',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'demoInventory'})}).then(r=>r.json()).then(({state,counts,complete,code})=>{
+ if(!counts){catalog.textContent=state==='unset'?'Configura una lista para ver su contenido.':state==='upstream'?'El proveedor respondió HTTP '+Number(code)+'.':state==='direct'?'La TV consulta directamente este DNS.':'No se pudo leer el catálogo de la demo.';return}
+ catalog.innerHTML='<dl class="dash-content">'+[['Canales',counts.live],['Películas',counts.movies],['Episodios',counts.episodes]].map(([label,count])=>'<div><dt>'+label+'</dt><dd>'+(!complete?'≥ ':'')+Number(count).toLocaleString('es')+'</dd></div>').join('')+'</dl>'
+ if(!complete)catalog.insertAdjacentHTML('beforeend','<small>Conteo parcial de la lista.</small>')
+ }).catch(()=>{catalog.textContent='El catálogo de la demo no respondió.'})
+ $('#tools').innerHTML='<button id="refresh-activity" type="button">Actualizar</button>'
+ $('#refresh-activity').onclick=()=>sync().catch(error=>{$('#status').textContent=error.message})
+}
+function renderVersions(){
+ const versions=[
+ [76,'Corrige el arranque de películas y series y mantiene la barra de audio y subtítulos.'],
+ [75,'Audio y subtítulos dentro de la barra de reproducción y formulario exclusivo para la demo.'],
+ [74,'Audio y subtítulos en la reproducción, tráiler cuando lo ofrece el proveedor y carga de la demo.'],
+ [73,'Temas sincronizados y mejoras en En vivo, Películas, Series y Demo.'],
+ [72,'Arranque Imperium y recuperación de la demo al volver a la app.'],
+ [69,'Reproductor integrado de Android TV.']
+ ]
+ host.innerHTML='<div class="dash-grid">'+versions.map(([v,copy])=>'<article><h2>Imperium TVHD '+v+'</h2><p>'+copy+'</p><a class="gold" href="/reproductor/'+(v===69?'historial/':'')+'Imperium_TVHD_'+v+'.apk" download>Descargar APK '+v+'</a></article>').join('')+'</div>'
+}
+
+function renderDemo(){
+ host.innerHTML='<article><form class="demo-form" id="demo-form" autocomplete="off">'
+ +'<label id="source-label">Fuente de la demo<select name="source"><option value="m3u">Enlace M3U</option><option value="account">Cuenta del proveedor para la demo</option></select></label>'
+ +'<fieldset id="demo-m3u"><label>Enlace M3U de la demo<input name="demoPlaylist" type="password" inputmode="url" autocomplete="new-password" maxlength="4096" placeholder="https://…" required></label></fieldset>'
+ +'<fieldset id="demo-account" hidden disabled><label>DNS de la demo<input name="demoBase" type="url" autocomplete="off" placeholder="https://…" required></label>'
+ +'<label>Usuario de la demo<input name="demoUser" autocomplete="off" maxlength="256" required></label>'
+ +'<label>Contraseña de la demo<input name="demoPassword" type="password" autocomplete="new-password" maxlength="512" required></label></fieldset>'
+ +'<div class="bar demo-actions"><button type="submit">Guardar cambios</button><output id="demo-feedback" role="status" aria-live="polite"></output></div></form></article>'
+ const form=$('#demo-form'),m3u=$('#demo-m3u'),account=$('#demo-account')
+ form.elements.source.onchange=()=>{
+ const usesAccount=form.elements.source.value==='account'
+ account.hidden=account.disabled=!usesAccount
+ m3u.hidden=m3u.disabled=usesAccount
+ $('#demo-feedback').textContent=''
+ }
+ const remove=()=>{
+ const clear=document.createElement('button')
+ clear.type='button'
+ clear.textContent='Quitar lista de demo'
+ clear.onclick=()=>{if(confirm('¿Quitar la lista que usa la demo en la TV?'))save({source:'remove'})}
+ return clear
+ }
+ async function save(data){
+ const button=form.querySelector('[type=submit]'),feedback=$('#demo-feedback')
+ if(button.disabled)return
+ button.disabled=true
+ button.textContent='Guardando…'
+ feedback.removeAttribute('data-error')
+ feedback.textContent='Guardando la configuración de la demo…'
+ try{
+ const state=await sync({action:'saveDemo',data})
+ const current=$('#demo-feedback')
+ if(current){
+ current.textContent=state.warning||(state.demoOutcome==='removed'?'Lista de demo retirada y confirmada por la TV.':'Lista de demo guardada y confirmada por la TV.')
+ current.removeAttribute('data-error')
+ }
+ $('#status').textContent=''
+ }catch(error){
+ feedback.setAttribute('data-error','true')
+ feedback.textContent=error.message
+ }finally{
+ button.disabled=false;button.textContent='Guardar cambios'
+ }
+ }
+ form.addEventListener('invalid',()=>{
+ const feedback=$('#demo-feedback')
+ feedback.setAttribute('data-error','true')
+ feedback.textContent=form.elements.source.value==='account'
+ ?'Completa el DNS, el usuario y la contraseña de la demo.'
+ :'Pega el enlace M3U de la demo.'
+ },true)
+ form.onsubmit=event=>{event.preventDefault();save(Object.fromEntries(new FormData(form)))}
+ const card=document.createElement('article')
+ card.setAttribute('aria-labelledby','demo-list-title')
+ card.innerHTML='<h2 id="demo-list-title">Lista activa de la demo</h2><div class="demo-list-status"></div><p>La demo dura 24 horas por MAC desde la primera activación. No requiere iniciar sesión.</p>'
+ const status=card.querySelector('.demo-list-status')
+ const line=document.createElement('strong')
+ line.textContent=prefs.demoPlaylistSaved?'Lista M3U guardada':'Sin lista M3U guardada'
+ status.append(line)
+ if(prefs.demoPlaylistHost){
+ const server=document.createElement('p')
+ server.textContent='Servidor de la lista · '+prefs.demoPlaylistHost
+ status.append(server)
+ }
+ if(prefs.demoPlaylistDisplay){
+ const address=document.createElement('code')
+ address.textContent=prefs.demoPlaylistDisplay
+ address.style.overflowWrap='anywhere'
+ status.append(address)
+ }
+ const detail=document.createElement('p')
+ detail.textContent=prefs.tvSyncPending?'El panel enviará los cambios de nuevo automáticamente.'
+ :prefs.demoPlaylistHost?(prefs.tvSyncedAt?'Lista guardada y confirmada por el servidor de TV.':'Lista guardada. Falta una confirmación reciente de la TV.')
+ :prefs.demoPlaylistSaved?'El panel no pudo leer el enlace guardado. Vuelve a introducirlo y guarda los cambios.'
+ :'Agrega el enlace M3U que usarán los dispositivos al abrir la demo.'
+ status.append(detail)
+ if(prefs.tvSyncedAt&&!prefs.tvSyncPending){const at=document.createElement('small');at.textContent='Confirmación de la TV · '+new Date(prefs.tvSyncedAt).toLocaleString('es');status.append(at)}
+ if(prefs.demoPlaylistHost&&!prefs.tvSyncPending){
+ const result=document.createElement('p')
+ result.setAttribute('role','status')
+ result.textContent='Comprobando si el proveedor entrega contenido…'
+ status.append(result)
+ fetch('/panel',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'demoStatus'})})
+ .then(r=>r.json()).then(({state,code})=>{
+ const messages={ready:'El servidor comprobó que la lista contiene entradas. La demo muestra una selección de ese catálogo.',direct:'Este servidor entrega la lista directamente a la TV.',format:'El proveedor respondió con un formato que no es M3U.',empty:'El proveedor devolvió una lista sin entradas.',timeout:'El proveedor tardó demasiado en responder a la comprobación.',network:'El servidor de la demo no pudo conectar con el proveedor.',unset:'La lista todavía no está disponible en el servidor de la TV.',unavailable:'La comprobación de contenido no está disponible en este momento.'}
+ result.textContent=state==='upstream'?'El proveedor respondió con HTTP '+(Number(code)||'desconocido')+' al solicitar la lista.':messages[state]||messages.unavailable
+ }).catch(()=>{result.textContent='La comprobación de contenido no está disponible en este momento.'})
+ }
+ host.append(card)
+ if(prefs.demoPlaylistSaved)card.append(remove())
+}
+function render(){
+ $('nav').innerHTML=names.map((n,i)=>([0,7,12].includes(i)?'<small>'+groups[[0,7,12].indexOf(i)]+'</small>':'')+'<button class="'+(tab===i?'active':'')+'"><b>'+icons[i]+'</b>'+n+'</button>').join('')
+ document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>{$('aside').classList.remove('open');tab=i;page=0;history.replaceState(null,'',i===15?'/activar':i===14?'/descarga':i===0?'/usuarios':i===4?'/configurar-demo':'/');render()})
+ const nav=$('nav'), activity=nav.lastElementChild;nav.prepend(activity);nav.insertBefore(nav.lastElementChild,activity.nextSibling); $('h1').textContent=names[tab];$('#trials').hidden=tab!==2;host.innerHTML='';$('#tools').innerHTML=''
+ if(tab===23){renderActivity();return}
+ if(tab===4){renderDemo();return}
+ if(tab===15){showTV();return}
+ if(tab!==4&&prefs.tvSyncPending){$('#tools').innerHTML='<button type="button" id="retry-settings">Sincronizar ajustes con la TV</button>';$('#retry-settings').onclick=async()=>{try{const state=await sync({action:'settingsSync'});$('#status').textContent=state.warning||'Ajustes sincronizados'}catch(e){$('#status').textContent=e.message}}}
+ if([18,19,20].includes(tab)){extraView();return}
+ if(tab===22){host.innerHTML='<article><h2>Cuenta del panel</h2><p>Administración local de Imperium TVHD. La APK, el reproductor web y la sincronización utilizan esta instalación.</p><p><a href="/reproductor/Imperium_TVHD_76.apk">Descargar APK 76</a> <a href="/reproductor/">Abrir reproductor web</a></p></article>';return}
+ if(tab===2)return
+ if(tab===14){renderVersions();return}
+ if(specs[tab]){
+ host.innerHTML='<article><form autocomplete="off" id="settings">'+fields(specs[tab],prefs)+'<button type="submit">Guardar cambios</button></form><p>'+([9,11,16,17,21].includes(tab)?'Ajuste guardado en el panel. Integración externa pendiente. '+((tab===11&&prefs.tmdbKeySaved)||(tab===21&&prefs.licenseSaved)?'Clave guardada. Déjala en blanco para conservarla.':''):'Desde la versión 58, la agenda de la TV consulta ESPN cada minuto. La agenda manual queda para versiones anteriores. Las portadas proceden de la lista activa.')+'</p></article>'
+ gallery();$('#settings').onsubmit=async e=>{e.preventDefault();try{const state=await sync({action:'save',kind:'settings',data:{...prefs,...Object.fromEntries(new FormData(e.target))}});$('#status').textContent=state.warning||'Cambios guardados y sincronizados'}catch(e){$('#status').textContent=e.message}};return}
+ $('#tools').innerHTML='<button class="blue">＋ Nuevo '+(tab===1?'DNS':'usuario MAC')+'</button>';$('#tools button').onclick=()=>edit()
+ host.innerHTML='<div id="stats">'+[['Usuarios',users.length],['Vigentes',users.filter(x=>x.until>date(0)).length],['Servidores DNS',servers.length]].map(([t,n])=>'<div class="card"><small>'+t+'</small><strong>'+n+'</strong></div>').join('')+'</div><article><input type="search" id="search" placeholder="Buscar por MAC, título, usuario o DNS"><div style="overflow:auto"><table><thead><tr>'+(tab===1?['Nombre','DNS','Usuarios','Acciones']:['Título','Dirección MAC','Usuario','Protección','DNS','Vence (UTC)','Acciones']).map(v=>'<th>'+v+'</th>').join('')+'</tr></thead><tbody></tbody></table></div><div id="pages"></div></article>'
+ if(tab===1){
+ const btn=document.createElement('button');btn.textContent='Reenviar a la TV';$('#tools').prepend(btn)
+ btn.onclick=async()=>{btn.disabled=true;try{const res=await fetch('/panel',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'dnsSync'})});const j=await res.json();if(!j.ok)throw Error(j.error);$('#status').textContent='DNS enviados a la TV · '+j.count}catch(e){$('#status').textContent=e.message}finally{btn.disabled=false}}
+ const info=document.createElement('p');info.textContent='Al guardar, el panel envía el DNS automáticamente. La app recibe los servicios al abrir el inicio de sesión. Si hay uno, se selecciona automáticamente. Usa la URL base del proveedor. Los cambios de dirección requieren un nuevo inicio de sesión.';host.prepend(info)
+ }
+ $('#search').oninput=()=>{page=0;draw()};draw()
+}
+$('#menu').onclick=()=>$('aside').classList.toggle('open')
+$('main').addEventListener('click',e=>{if(e.target!==$('#menu'))$('aside').classList.remove('open')})
+sync().catch(e=>{$('#status').textContent=e.message;if(tab===14)render()})
+</script></html>

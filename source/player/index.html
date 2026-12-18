@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/png" href="/reproductor/imperium-favicon.png">
+<title>Imperium TVHD · Reproductor web</title>
+<link rel="stylesheet" href="/reproductor/player.css?v=13">
+<script src="/reproductor/hls.min.js" defer></script>
+<script src="/reproductor/mpegts.js?v=1.8.0" defer></script>
+<script src="/reproductor/lines.js?v=5" defer></script>
+<script src="/reproductor/player.js?v=13" defer></script>
+</head>
+<body>
+<header class="top">
+  <button class="brand" type="button" id="home-link" aria-label="Inicio de Imperium TVHD">
+    <img src="/reproductor/imperium-logo.png" alt="Imperium TVHD" width="112" height="63">
+  </button>
+  <nav id="tabs" aria-label="Secciones" hidden>
+    <button type="button" data-view="home">Inicio</button>
+    <button type="button" data-view="live">En vivo</button>
+    <button type="button" data-view="movie">Películas</button>
+    <button type="button" data-view="series">Series</button>
+  </nav>
+  <div class="top-actions">
+    <a class="download" href="/reproductor/Imperium_TVHD_76.apk">Descargar APK</a>
+    <button id="clear" type="button" hidden>Salir</button>
+  </div>
+</header>
+<main>
+  <section id="sources" aria-labelledby="source-title">
+    <img class="hero-mark" src="/reproductor/imperium-logo.png" alt="Imperium TVHD" width="186" height="105">
+    <h1 id="source-title">Inicia sesión</h1>
+    <p class="muted">Usa tu cuenta de Imperium TVHD para abrir tus canales, películas y series.</p>
+    <form id="account-form" method="post" action="/reproductor/acceso">
+      <label>Usuario<input id="username" name="username" autocomplete="username" maxlength="256" required></label>
+      <label>Contraseña<input id="password" name="password" type="password" autocomplete="current-password" maxlength="512" required></label>
+      <button class="primary">Iniciar sesión</button>
+    </form>
+  </section>
+  <button id="cancel-load" type="button" hidden>Cancelar carga</button>
+  <p id="status" class="status" role="status" aria-live="polite" hidden></p>
+
+  <section id="dashboard" aria-label="Inicio de Imperium TVHD" hidden>
+    <img class="hero-mark" src="/reproductor/imperium-logo.png" alt="Imperium TVHD" width="226" height="127">
+    <div class="tiles">
+      <button class="tile live-tile" type="button" data-view="live"><span aria-hidden="true">▣</span>En vivo<strong id="count-live"></strong></button>
+      <button class="tile" type="button" data-view="movie"><span aria-hidden="true">▷</span>Películas<strong id="count-movie"></strong></button>
+      <button class="tile" type="button" data-view="series"><span aria-hidden="true">▤</span>Series<strong id="count-series"></strong></button>
+    </div>
+  </section>
+
+  <section id="workspace" aria-label="Reproductor y catálogo" hidden>
+    <aside id="categories" class="panel" aria-labelledby="categories-title">
+      <h2 id="categories-title">Categorías</h2>
+      <select id="group" aria-label="Categoría" hidden></select>
+      <div id="group-links"></div>
+    </aside>
+    <section class="catalog panel" aria-labelledby="catalog-title">
+      <div class="panel-title"><h2 id="catalog-title">En vivo</h2><span id="results" class="muted"></span></div>
+      <input type="search" id="query" aria-label="Buscar en la categoría" placeholder="Buscar en la categoría">
+      <select id="kind" hidden><option value="live">En vivo</option><option value="movie">Películas</option><option value="series">Series</option></select>
+      <ul id="entries"></ul>
+      <div class="page-actions">
+        <button type="button" id="previous" hidden>Anterior</button>
+        <button type="button" id="more" hidden>Siguiente</button>
+      </div>
+    </section>
+    <section class="screen panel" aria-labelledby="now">
+      <div id="watch-frame" class="watch-frame">
+        <video id="video" controls playsinline preload="none" disablepictureinpicture aria-label="Reproductor de video"></video>
+        <div id="web-tracks" class="web-tracks" hidden>
+          <label>Audio <select id="web-audio"></select></label>
+          <label>Subtítulos <select id="web-subtitles"></select></label>
+        </div>
+        <button id="restore-screen" type="button" hidden>Volver al catálogo</button>
+      </div>
+      <div class="now-playing">
+        <h2 id="now">Selecciona un canal</h2>
+        <p id="playing-group" class="muted"></p>
+        <div class="playback-actions">
+          <button type="button" id="expand" disabled>Pantalla completa</button>
+          <button type="button" id="retry" hidden>Reintentar</button>
+          <button type="button" id="stop" disabled>Detener</button>
+        </div>
+        <div id="episodes" hidden></div>
+      </div>
+    </section>
+  </section>
+</main>
+</body>
+</html>

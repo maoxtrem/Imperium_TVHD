@@ -1,0 +1,1 @@
+CREATE TABLE devices (mac TEXT PRIMARY KEY, device TEXT UNIQUE NOT NULL, proof TEXT NOT NULL, seen INTEGER NOT NULL, mode TEXT NOT NULL DEFAULT 'pending', expires INTEGER DEFAULT 0, payload TEXT, client TEXT, revision INTEGER DEFAULT 0);
